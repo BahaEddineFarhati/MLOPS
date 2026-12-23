@@ -1,0 +1,97 @@
+{
+  "source": "data/production_derive.csv",
+  "derive_detectee": true,
+  "colonnes": [
+    {
+      "caracteristique": "alcohol",
+      "PSI": 2.238154,
+      "KS_stat": 0.499438,
+      "p_value": 0.0,
+      "derive": "OUI"
+    },
+    {
+      "caracteristique": "malic_acid",
+      "PSI": 0.027636,
+      "KS_stat": 0.045599,
+      "p_value": 0.996164,
+      "derive": "NON"
+    },
+    {
+      "caracteristique": "ash",
+      "PSI": 0.026797,
+      "KS_stat": 0.063202,
+      "p_value": 0.913459,
+      "derive": "NON"
+    },
+    {
+      "caracteristique": "alcalinity_of_ash",
+      "PSI": 0.026968,
+      "KS_stat": 0.033989,
+      "p_value": 0.999978,
+      "derive": "NON"
+    },
+    {
+      "caracteristique": "magnesium",
+      "PSI": 0.052221,
+      "KS_stat": 0.084831,
+      "p_value": 0.640733,
+      "derive": "NON"
+    },
+    {
+      "caracteristique": "total_phenols",
+      "PSI": 0.006008,
+      "KS_stat": 0.026311,
+      "p_value": 1.0,
+      "derive": "NON"
+    },
+    {
+      "caracteristique": "flavanoids",
+      "PSI": 0.014919,
+      "KS_stat": 0.034176,
+      "p_value": 0.999975,
+      "derive": "NON"
+    },
+    {
+      "caracteristique": "nonflavanoid_phenols",
+      "PSI": 0.035323,
+      "KS_stat": 0.037547,
+      "p_value": 0.999822,
+      "derive": "NON"
+    },
+    {
+      "caracteristique": "proanthocyanins",
+      "PSI": 0.017597,
+      "KS_stat": 0.028839,
+      "p_value": 1.0,
+      "derive": "NON"
+    },
+    {
+      "caracteristique": "color_intensity",
+      "PSI": 0.796668,
+      "KS_stat": 0.389045,
+      "p_value": 0.0,
+      "derive": "OUI"
+    },
+    {
+      "caracteristique": "hue",
+      "PSI": 0.049378,
+      "KS_stat": 0.030337,
+      "p_value": 0.999999,
+      "derive": "NON"
+    },
+    {
+      "caracteristique": "od280/od315_of_diluted_wines",
+      "PSI": 0.010122,
+      "KS_stat": 0.033052,
+      "p_value": 0.999988,
+      "derive": "NON"
+    },
+    {
+      "caracteristique": "proline",
+      "PSI": 0.078744,
+      "KS_stat": 0.067322,
+      "p_value": 0.873053,
+      "derive": "NON"
+    }
+  ]
+}

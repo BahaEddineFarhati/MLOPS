@@ -1,0 +1,81 @@
+name: MLOps CI/CD/CT
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "api/**"
+      - "params.yaml"
+      - "dvc.yaml"
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [derive-detectee]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  entrainer-evaluer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Installer les dependances
+        run: pip install -r requirements.txt
+
+      - name: Reproduire le pipeline DVC
+        run: dvc repro
+
+      - name: Appliquer la porte de qualite
+        run: python src/evaluer.py
+
+      - name: Tester l API
+        run: pytest tests/ -v
+
+      - name: Publier les artefacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: modele-et-metriques
+          path: |
+            modeles/modele_final.pkl
+            metriques.json
+          if-no-files-found: error
+
+  livrer:
+    needs: entrainer-evaluer
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Recuperer les artefacts
+        uses: actions/download-artifact@v4
+        with:
+          name: modele-et-metriques
+          path: .
+
+      - name: Connexion au GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Construire et publier l image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: api/Dockerfile
+          push: true
+          tags: ghcr.io/${{ github.repository }}/api-modele-ml:${{ github.sha }}

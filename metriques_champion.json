@@ -1,0 +1,6 @@
+{
+  "cv_mean": 0.9862068965517242,
+  "n_estimators": 50,
+  "max_depth": 3,
+  "modele": "champion"
+}

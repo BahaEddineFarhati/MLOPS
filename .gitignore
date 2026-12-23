@@ -1,0 +1,10 @@
+.venv/
+mlruns/
+mlartifacts/
+mlflow.db
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.dvc/cache/
+data/corrompu.csv
+/metriques.json
