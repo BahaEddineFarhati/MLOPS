@@ -28,7 +28,7 @@
 
 ## Partie 5
 
-1. **Que se passe-t-il si `cv_mean = 0.955` ?** Il franchit les deux contrôles si le champion vaut 0.972: 0.955 est supérieur à 0.90 et à 0.967 (`0.972 - 0.005`). Il est donc accepté.
+1. **Que se passe-t-il si `cv_mean = 0.955` ?** Le seuil absolu de 0.90 est franchi, mais le champion réellement obtenu dans cet environnement vaut 0.986207. Le nouveau modèle est inférieur de 0.031207, soit davantage que la tolérance de 0.005 : il est donc refusé. Avec la référence théorique de 0.972 donnée dans le guide, 0.955 serait également refusé, car il est inférieur à 0.967.
 2. **Pourquoi une tolérance de 0.005 ?** Elle évite de refuser une nouvelle forêt pour une dégradation marginale tout en limitant la perte autorisée à un demi-point de pourcentage.
 3. **Améliorations possibles pour un projet réel :**
    - serveur MLflow partagé et remote DVC versionné;
